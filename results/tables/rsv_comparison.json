@@ -1,0 +1,14 @@
+{
+  "model": "Bastankhah_PorteAgel_2014",
+  "rsv_model": "WSPowerRotorAvg(CGIRotorAvg(7), alpha=3)",
+  "aep_center_gwh": 1135.95,
+  "aep_rsv_gwh": 1144.98,
+  "aep_diff_gwh": 9.03,
+  "aep_diff_pct": 0.7949,
+  "wake_efficiency_center_pct": 86.8,
+  "wake_efficiency_rsv_pct": 87.5,
+  "wake_loss_center_pct": 13.2,
+  "wake_loss_rsv_pct": 12.5,
+  "elapsed_seconds": 24.0,
+  "n_conditions": 876
+}
