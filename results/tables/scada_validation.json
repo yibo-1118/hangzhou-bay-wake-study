@@ -1,0 +1,40 @@
+{
+  "n_samples": 398,
+  "n_valid_power_points": 1515,
+  "metrics": {
+    "NMAE_pct": 22.7,
+    "NRMSE_pct": 39.9,
+    "CC": 0.788,
+    "Bias_pct": 9.1
+  },
+  "per_turbine": {
+    "1": {
+      "label": "#1 (front, WD)",
+      "NMAE_pct": 24.2,
+      "NRMSE_pct": 43.1,
+      "CC": 0.773,
+      "Bias_pct": 13.7
+    },
+    "11": {
+      "label": "#11 (mid, WD)",
+      "NMAE_pct": 22.6,
+      "NRMSE_pct": 40.4,
+      "CC": 0.785,
+      "Bias_pct": 10.1
+    },
+    "37": {
+      "label": "#37 (rear, MySE)",
+      "NMAE_pct": 24.0,
+      "NRMSE_pct": 40.6,
+      "CC": 0.802,
+      "Bias_pct": 9.3
+    },
+    "63": {
+      "label": "#63 (end, MySE)",
+      "NMAE_pct": 20.3,
+      "NRMSE_pct": 35.5,
+      "CC": 0.799,
+      "Bias_pct": 3.3
+    }
+  }
+}

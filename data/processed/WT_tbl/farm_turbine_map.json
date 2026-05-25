@@ -1,0 +1,151 @@
+{
+  "confirmed": {
+    "嵊泗2号": {
+      "total": 63,
+      "confidence": "confirmed",
+      "types": [
+        [
+          "WD-SWT-6.25-172",
+          "1~36",
+          36
+        ],
+        [
+          "MySE6.45-180",
+          "37~63",
+          27
+        ]
+      ]
+    },
+    "嘉兴1号": {
+      "total": 75,
+      "confidence": "confirmed",
+      "types": [
+        [
+          "SWT-4.0-146",
+          "1~30",
+          30
+        ],
+        [
+          "H171-6.2MW",
+          "31~32",
+          2
+        ],
+        [
+          "SWT-4.0-146",
+          "33~36",
+          4
+        ],
+        [
+          "XE148-4000",
+          "37~74",
+          38
+        ],
+        [
+          "DF-7MW",
+          "75",
+          1
+        ]
+      ]
+    }
+  },
+  "inferred": {
+    "金山1号": {
+      "total": 35,
+      "confidence": "inferred",
+      "types": [
+        [
+          "GWH230-8.5MW",
+          "全部",
+          35
+        ]
+      ]
+    },
+    "岱山4号": {
+      "total": 54,
+      "confidence": "inferred",
+      "types": [
+        [
+          "XD140-4MW",
+          "全部",
+          54
+        ]
+      ]
+    },
+    "奉贤1期": {
+      "total": 32,
+      "confidence": "inferred",
+      "types": [
+        [
+          "GW184-6.45MW",
+          "全部",
+          32
+        ]
+      ]
+    },
+    "东海大桥1期": {
+      "total": 34,
+      "confidence": "inferred",
+      "types": [
+        [
+          "SL3000/90",
+          "全部(注:WT_tbl标\"部分\")",
+          34
+        ]
+      ]
+    },
+    "东海大桥2期": {
+      "total": 29,
+      "confidence": "inferred",
+      "types": [
+        [
+          "SL5000/155",
+          "全部(注:WT_tbl标\"部分\")",
+          29
+        ]
+      ]
+    },
+    "东海大桥扩容": {
+      "total": 6,
+      "confidence": "inferred",
+      "types": [
+        [
+          "W6.5F-185",
+          "全部",
+          6
+        ]
+      ]
+    },
+    "嵊泗5&6": {
+      "total": 45,
+      "confidence": "inferred",
+      "types": [
+        [
+          "SWT-6.25-175",
+          "全部",
+          45
+        ]
+      ]
+    }
+  },
+  "uncertain": {
+    "上海临港二期": {
+      "total": 55,
+      "reason": "WT_tbl中未出现"
+    },
+    "嘉兴2号": {
+      "total": 50,
+      "reason": "Row 1的H171-6.2MW可能是嘉兴2号,待确认"
+    },
+    "岱山1号": {
+      "total": 36,
+      "reason": "WT_tbl中无明确对应"
+    }
+  },
+  "under_construction": {
+    "嵊泗3&4": {
+      "model": "Generic 12MW-211 Turbine",
+      "total": "未知",
+      "source": "WT_tbl Row 2: 嵊泗3&4全场"
+    }
+  }
+}

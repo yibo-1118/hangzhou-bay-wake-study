@@ -1,0 +1,9 @@
+{
+  "A": 7.74,
+  "k": 2.49,
+  "mean_ws": 6.86,
+  "height_m": 70,
+  "measurement": "LiDAR 测风塔2",
+  "period": "2022-01-01 ~ 2022-11-30",
+  "n_samples": 26398
+}
