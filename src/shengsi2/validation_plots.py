@@ -89,7 +89,7 @@ ax2.set_xlim(0, 25)
 ax2.grid(True, alpha=0.3)
 
 plt.tight_layout()
-plt.savefig('results/figures/fig1_wind_resource.png', dpi=200, bbox_inches='tight')
+plt.savefig('results/shengsi2/figures/fig1_wind_resource.png', dpi=200, bbox_inches='tight')
 plt.close()
 print("  -> fig1_wind_resource.png")
 
@@ -151,7 +151,7 @@ ax.set_ylim(-100, 7000)
 ax.grid(True, alpha=0.3)
 
 plt.tight_layout()
-plt.savefig('results/figures/fig2_power_curve.png', dpi=200, bbox_inches='tight')
+plt.savefig('results/shengsi2/figures/fig2_power_curve.png', dpi=200, bbox_inches='tight')
 plt.close()
 print("  -> fig2_power_curve.png")
 
@@ -292,7 +292,7 @@ for i, (x, n) in enumerate(zip(bin_centers, n_by_bin)):
         ax2.text(x, nmae_by_bin[i] + 1, f'n={n}', ha='center', fontsize=8, color=C['grey'])
 
 plt.tight_layout()
-plt.savefig('results/figures/fig3_pred_vs_meas.png', dpi=200, bbox_inches='tight')
+plt.savefig('results/shengsi2/figures/fig3_pred_vs_meas.png', dpi=200, bbox_inches='tight')
 plt.close()
 print("  -> fig3_pred_vs_meas.png")
 
@@ -335,7 +335,7 @@ for ax_i, (wd, ws, title) in enumerate([
 
 plt.suptitle('Shengsi-II Wake Flow Field  (Bastankhah_PorteAgel_2014, k=0.032)', fontsize=14)
 plt.tight_layout()
-plt.savefig('results/figures/fig4_wake_flow_field.png', dpi=200, bbox_inches='tight')
+plt.savefig('results/shengsi2/figures/fig4_wake_flow_field.png', dpi=200, bbox_inches='tight')
 plt.close()
 print("  -> fig4_wake_flow_field.png")
 
@@ -348,7 +348,7 @@ fig5, ax = plt.subplots(figsize=(10, 5))
 ax.axis('off')
 
 # 加载之前存储的验证结果
-with open('results/tables/scada_validation.json', encoding='utf-8') as f:
+with open('results/shengsi2/scada_validation.json', encoding='utf-8') as f:
     vr = json.load(f)
 
 table_data = [['Metric', 'Value', 'Assessment']]
@@ -379,13 +379,13 @@ for i in range(len(table_data)):
 ax.set_title('Shengsi-II PyWake Model Validation Summary', fontsize=14, fontweight='bold', pad=20)
 
 plt.tight_layout()
-plt.savefig('results/figures/fig5_validation_summary.png', dpi=200, bbox_inches='tight')
+plt.savefig('results/shengsi2/figures/fig5_validation_summary.png', dpi=200, bbox_inches='tight')
 plt.close()
 print("  -> fig5_validation_summary.png")
 
 print("\n=== 全部图表生成完成 ===")
-print("results/figures/fig1_wind_resource.png     - 风资源")
-print("results/figures/fig2_power_curve.png       - 功率曲线")
-print("results/figures/fig3_pred_vs_meas.png      - 预测vs实测")
-print("results/figures/fig4_wake_flow_field.png   - 尾流流场")
-print("results/figures/fig5_validation_summary.png - 验证汇总")
+print("results/shengsi2/figures/fig1_wind_resource.png     - 风资源")
+print("results/shengsi2/figures/fig2_power_curve.png       - 功率曲线")
+print("results/shengsi2/figures/fig3_pred_vs_meas.png      - 预测vs实测")
+print("results/shengsi2/figures/fig4_wake_flow_field.png   - 尾流流场")
+print("results/shengsi2/figures/fig5_validation_summary.png - 验证汇总")

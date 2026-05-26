@@ -2,7 +2,7 @@
 
 > 完成时间：2026-05-18（更新于同日：WD+MySE升级为真实功率+Ct曲线）
 > 环境：wakeflow_01 (PyWake 2.6.20)
-> 核心文件：`src/validation/validate_shengsi2.py`
+> 核心文件：`src/shengsi2/aep.py`
 
 ---
 
@@ -208,9 +208,9 @@ for i_wd in range(72):           # 72个风向扇区
 
 | 操作 | 文件 | 说明 |
 |:---:|------|------|
-| 新建 | `src/validation/validate_shengsi2.py` | 嵊泗2号单场AEP计算 |
-| 修改 | `src/utils/turbine_library.py` | WD+MySE升级为PowerCtTabular |
-| 新建 | `results/tables/shengsi2_aep.json` | AEP计算结果 |
+| 新建 | `src/shengsi2/aep.py` | 嵊泗2号单场AEP计算 |
+| 修改 | `src/core/turbine_library.py` | WD+MySE升级为PowerCtTabular |
+| 新建 | `results/shengsi2/aep.json` | AEP计算结果 |
 | 写入 | `workflow/step5_嵊泗2号单场AEP.md` | 本文件（更新） |
 
 ## 七、下一步

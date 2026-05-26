@@ -15,13 +15,13 @@ import json
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
 
-from src.utils.turbine_library import TURBINE_REGISTRY
+from src.core.turbine_library import TURBINE_REGISTRY
 from py_wake.literature.gaussian_models import Bastankhah_PorteAgel_2014
 from py_wake.site import UniformWeibullSite
 from py_wake.wind_turbines import WindTurbines
 from scipy.stats import weibull_min
 
-os.makedirs('results/tables', exist_ok=True)
+os.makedirs('results/shengsi2', exist_ok=True)
 
 # ====== 1. 加载坐标和机型 ======
 df = pd.read_csv('data/processed/unified_utm/嵊泗2号_UTM51N.csv')
@@ -147,6 +147,6 @@ results = {
     'model': 'Bastankhah_PorteAgel_2014',
     'n_conditions': len(nonzero_indices),
 }
-with open('results/tables/shengsi2_aep.json', 'w', encoding='utf-8') as f:
+with open('results/shengsi2/aep.json', 'w', encoding='utf-8') as f:
     json.dump(results, f, ensure_ascii=False, indent=2)
-print(f"\n结果已保存: results/tables/shengsi2_aep.json")
+print(f"\n结果已保存: results/shengsi2/aep.json")

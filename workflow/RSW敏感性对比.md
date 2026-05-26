@@ -2,7 +2,7 @@
 
 > 完成时间：2026-05-25
 > 环境：wakeflow_01 (PyWake 2.6.20)
-> 核心文件：`src/validation/compare_rsv_rotor_avg.py`
+> 核心文件：`src/shengsi2/rsv_sensitivity.py`
 
 ---
 
@@ -98,6 +98,6 @@ $$WS_{eff} = \left( \frac{1}{n}\sum_{i=1}^{n} (WS\_free - deficit_i)^3 \right)^{
 
 | 操作 | 文件 | 说明 |
 |:---:|------|------|
-| 新建 | `src/validation/compare_rsv_rotor_avg.py` | RSW 对比测试脚本 |
-| 新建 | `results/tables/rsv_comparison.json` | 对比结果 JSON |
+| 新建 | `src/shengsi2/rsv_sensitivity.py` | RSW 对比测试脚本 |
+| 新建 | `results/shengsi2/rsv_comparison.json` | 对比结果 JSON |
 | 新建 | `workflow/RSW敏感性对比.md` | 本文件 |

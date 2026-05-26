@@ -2,7 +2,7 @@
 
 > 完成时间：2026-05-18
 > 环境：wakeflow_01 (PyWake 2.6.20)
-> 核心文件：`src/validation/validate_with_scada.py`
+> 核心文件：`src/shengsi2/scada_validate.py`
 
 ---
 
@@ -152,7 +152,7 @@ $$\text{Bias} = \frac{\bar{P}_{pred} - \bar{P}_{meas}}{\bar{P}_{meas}} \times 10
 
 | 操作 | 文件 | 说明 |
 |:---:|------|------|
-| 新建 | `src/validation/validate_with_scada.py` | SCADA验证脚本 |
-| 新建 | `results/figures/scada_validation_scatter.png` | 预测vs实测散点图 |
-| 新建 | `results/tables/scada_validation.json` | 验证指标JSON |
+| 新建 | `src/shengsi2/scada_validate.py` | SCADA验证脚本 |
+| 新建 | `results/shengsi2/figures/scada_validation_scatter.png` | 预测vs实测散点图 |
+| 新建 | `results/shengsi2/scada_validation.json` | 验证指标JSON |
 | 新建 | `workflow/step6_SCADA模型验证.md` | 本文件 |

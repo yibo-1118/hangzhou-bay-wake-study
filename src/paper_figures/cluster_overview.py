@@ -30,13 +30,12 @@ for i, f in enumerate(files):
 
 ax.set_xlabel('UTM Easting (km)', fontsize=12)
 ax.set_ylabel('UTM Northing (km)', fontsize=12)
-ax.set_title('杭州湾风电场集群布局总览 (12风场, 513台风机)', fontsize=14)
+ax.set_title('杭州湾风电场集群布局总览 (14风场, 513台风机)', fontsize=14)
 ax.legend(bbox_to_anchor=(1.02, 1), loc='upper left', fontsize=9)
 ax.set_aspect('equal')
 ax.grid(True, alpha=0.3)
 plt.tight_layout()
 
-os.makedirs('results/figures', exist_ok=True)
 plt.savefig('results/figures/cluster_overview.png', dpi=200, bbox_inches='tight')
 print("布局图已保存: results/figures/cluster_overview.png")
 

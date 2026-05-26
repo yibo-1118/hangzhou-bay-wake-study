@@ -19,13 +19,13 @@ import json, sys, os, warnings
 warnings.filterwarnings('ignore')
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
 
-from src.utils.turbine_library import TURBINE_REGISTRY
+from src.core.turbine_library import TURBINE_REGISTRY
 from py_wake.literature.gaussian_models import Bastankhah_PorteAgel_2014
 from py_wake.site import UniformWeibullSite
 from py_wake.wind_turbines import WindTurbines
 
-os.makedirs('results/figures', exist_ok=True)
-os.makedirs('results/tables', exist_ok=True)
+os.makedirs('results/shengsi2/figures', exist_ok=True)
+os.makedirs('results/shengsi2', exist_ok=True)
 
 # ====== 1. 加载嵊泗2号坐标和机型 ======
 df_coords = pd.read_csv('data/processed/unified_utm/嵊泗2号_UTM51N.csv')
@@ -241,8 +241,8 @@ plt.colorbar(scatter, ax=axes, label='Wind Speed (m/s)', shrink=0.6)
 plt.suptitle(f'Shengsi-II: PyWake vs SCADA\nNMAE={nmae_all:.1f}%, NRMSE={nrmse_all:.1f}%, CC={cc_all:.3f}',
              fontsize=14)
 plt.tight_layout()
-plt.savefig('results/figures/scada_validation_scatter.png', dpi=200)
-print("\n散点图已保存: results/figures/scada_validation_scatter.png")
+plt.savefig('results/shengsi2/figures/scada_validation_scatter.png', dpi=200)
+print("\n散点图已保存: results/shengsi2/figures/scada_validation_scatter.png")
 
 # ====== 11. 保存结果 ======
 validation_results = {
@@ -269,6 +269,6 @@ for tn, info in selected.items():
         'Bias_pct': round(float(np.mean(p - m) / m.mean() * 100), 1),
     }
 
-with open('results/tables/scada_validation.json', 'w', encoding='utf-8') as f:
+with open('results/shengsi2/scada_validation.json', 'w', encoding='utf-8') as f:
     json.dump(validation_results, f, ensure_ascii=False, indent=2)
-print("结果已保存: results/tables/scada_validation.json")
+print("结果已保存: results/shengsi2/scada_validation.json")

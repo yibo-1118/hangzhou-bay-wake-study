@@ -99,16 +99,14 @@ NRMSE偏高但可解释（单点70m LiDAR代表18km×10km全场、未作风切�
 |------|------|
 | 14风场UTM坐标 | `data/processed/unified_utm/*_UTM51N.csv` |
 | 机型-风场映射 | `data/processed/WT_tbl/farm_turbine_map.json` |
-| 机型库代码 | `src/utils/turbine_library.py` |
+| 机型库代码 | `src/core/turbine_library.py` |
 | 风机类型+功率曲线 | `data/processed/WT_tbl/最终风机类型.xlsx` |
 | 风频矩阵 | `data/processed/wind_resource/wind_freq_72x23.csv` |
 | Weibull参数 | `data/processed/wind_resource/weibull_params.json` |
 | 嵊泗2号LiDAR原始 | `data/raw/chengsierhao_data/测风塔数据/` |
 | 嵊泗2号SCADA原始 | `data/raw/chengsierhao_data/aepdata/WTBDATA_EXCEL_2022/` |
 | 嘉兴1号全部数据 | `data/raw/嘉兴一号/` |
-| AEP结果 | `results/tables/shengsi2_aep.json` |
-| 验证结果 | `results/tables/scada_validation.json` |
-| 验证图表 | `results/figures/` |
+| 嵊泗2号全部结果 | `results/shengsi2/` |
 
 ---
 
@@ -116,22 +114,40 @@ NRMSE偏高但可解释（单点70m LiDAR代表18km×10km全场、未作风切�
 
 ```
 src/
-├── utils/
-│   ├── turbine_library.py        ← ★ 核心：14种机型，所有仿真脚本import它
-│   ├── coordinate_transform.py   ← WGS84→UTM
-│   ├── build_wind_resource.py    ← LiDAR→风频矩阵
-│   ├── decode_wt_tbl.py          ← GBK编码修复
-│   └── plot_cluster_overview.py  ← 集群布局图
-└── validation/
-    ├── validate_shengsi2.py      ← 步骤5：单场AEP
-    ├── validate_with_scada.py    ← 步骤6：SCADA验证
-    ├── plot_validation_figures.py ← 步骤6：验证图表
-    └── compare_rsv_rotor_avg.py  ← RSW敏感性对比
+├── core/                          ← 共用基础 (步骤1-4)
+│   ├── turbine_library.py         ← ★ 核心：12种机型
+│   ├── coordinate_transform.py    ← WGS84→UTM
+│   ├── build_wind_resource.py     ← LiDAR→风频矩阵
+│   └── decode_wt_tbl.py           ← GBK编码修复
+├── shengsi2/                      ← 嵊泗2号单场 (步骤5-6, 已完成)
+│   ├── aep.py                     ← 单场AEP
+│   ├── scada_validate.py          ← SCADA验证
+│   ├── validation_plots.py        ← 验证图表
+│   └── rsv_sensitivity.py         ← RSW敏感性对比
+├── jiaxing1/                      ← 嘉兴1号单场 (步骤8, 未来)
+├── cluster_build/                 ← 集群组装+仿真 (步骤7-10, 未来)
+├── cluster_analysis/              ← 尾流分解 (步骤11, 未来)
+├── yaw_control/                   ← 偏航优化 (步骤12-13, 未来)
+└── paper_figures/                 ← 论文图表 (步骤14, 未来)
+    └── cluster_overview.py
+
+results/
+├── shengsi2/                      ← 嵊泗2号全部产出
+│   ├── aep.json
+│   ├── scada_validation.json
+│   ├── rsv_comparison.json
+│   └── figures/                   ← 7张验证图
+├── jiaxing1/                      ← 未来
+├── cluster_s0/                    ← 未来
+├── cluster_s1/                    ← 未来
+├── decomposition/                 ← 未来
+├── yaw/                           ← 未来
+└── figures/                       ← 论文终图
 ```
 
 **核心调用链：**
 ```python
-from src.utils.turbine_library import TURBINE_REGISTRY  # 机型
+from src.core.turbine_library import TURBINE_REGISTRY  # 机型
 from py_wake.literature.gaussian_models import Bastankhah_PorteAgel_2014  # 尾流模型
 wfm = Bastankhah_PorteAgel_2014(site, wts, k=0.032455)
 sim = wfm(x, y, wd=wd, ws=ws)

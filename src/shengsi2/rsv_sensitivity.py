@@ -9,7 +9,7 @@ import json, sys, os, warnings, time
 warnings.filterwarnings('ignore')
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
 
-from src.utils.turbine_library import TURBINE_REGISTRY
+from src.core.turbine_library import TURBINE_REGISTRY
 from py_wake.literature.gaussian_models import Bastankhah_PorteAgel_2014
 from py_wake.site import UniformWeibullSite
 from py_wake.wind_turbines import WindTurbines
@@ -214,7 +214,7 @@ results = {
     'elapsed_seconds': round(elapsed, 0),
     'n_conditions': len(nonzero_indices),
 }
-with open('results/tables/rsv_comparison.json', 'w', encoding='utf-8') as f:
+with open('results/shengsi2/rsv_comparison.json', 'w', encoding='utf-8') as f:
     json.dump(results, f, ensure_ascii=False, indent=2)
-print(f"\n结果已保存: results/tables/rsv_comparison.json")
+print(f"\n结果已保存: results/shengsi2/rsv_comparison.json")
 print("=" * 70)
