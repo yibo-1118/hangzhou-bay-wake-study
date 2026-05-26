@@ -28,6 +28,7 @@ for i in range(1, n_turbs + 1):
     else:
         wt_list.append(TURBINE_REGISTRY['MySE6.45-180'])
 wts = WindTurbines.from_WindTurbine_lst(wt_list)
+type_arr = np.arange(n_turbs, dtype=int)
 
 # ====== 2. 风资源 ======
 with open('data/processed/wind_resource/weibull_params.json', encoding='utf-8') as f:
@@ -75,11 +76,11 @@ for wd, ws, desc in test_cases:
     print(f"{'='*70}")
 
     t0 = time.time()
-    sim_c = wfm_center(x, y, wd=wd, ws=ws)
+    sim_c = wfm_center(x, y, wd=wd, ws=ws, type=type_arr)
     t_center = time.time() - t0
 
     t0 = time.time()
-    sim_r = wfm_rsv(x, y, wd=wd, ws=ws)
+    sim_r = wfm_rsv(x, y, wd=wd, ws=ws, type=type_arr)
     t_rsv = time.time() - t0
 
     ws_eff_c = sim_c.WS_eff.values.squeeze()
@@ -121,8 +122,8 @@ wd_test, ws_test = 270, 8.5
 from py_wake.flow_map import HorizontalGrid
 
 # 在 x=2000m 处沿 y 方向取点
-sim_c = wfm_center(x, y, wd=wd_test, ws=ws_test)
-sim_r = wfm_rsv(x, y, wd=wd_test, ws=ws_test)
+sim_c = wfm_center(x, y, wd=wd_test, ws=ws_test, type=type_arr)
+sim_r = wfm_rsv(x, y, wd=wd_test, ws=ws_test, type=type_arr)
 
 fm_c = sim_c.flow_map(HorizontalGrid(x=np.linspace(x.min()-500, x.max()+500, 200),
                                        y=np.linspace(y.min()-1000, y.max()+1000, 200)))
@@ -156,8 +157,8 @@ for idx, (i_wd, i_ws) in enumerate(nonzero_indices):
     ws = float(ws_centers[i_ws])
     prob = float(freq_matrix[i_wd, i_ws])
 
-    sim_c = wfm_center(x, y, wd=wd, ws=ws)
-    sim_r = wfm_rsv(x, y, wd=wd, ws=ws)
+    sim_c = wfm_center(x, y, wd=wd, ws=ws, type=type_arr)
+    sim_r = wfm_rsv(x, y, wd=wd, ws=ws, type=type_arr)
 
     power_c = sim_c.Power.values.squeeze()
     power_r = sim_r.Power.values.squeeze()

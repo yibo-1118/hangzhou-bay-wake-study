@@ -178,6 +178,7 @@ for i in range(1, n_turbs + 1):
     else:
         wt_list.append(TURBINE_REGISTRY['MySE6.45-180'])
 wts = WindTurbines.from_WindTurbine_lst(wt_list)
+type_arr = np.arange(n_turbs, dtype=int)
 
 # 加载LiDAR
 ws_file = 'data/raw/chengsierhao_data/测风塔数据/嵊泗2号激光雷达风速/1-12月激光雷达风速.csv'
@@ -225,7 +226,7 @@ wfm = Bastankhah_PorteAgel_2014(site, wts, k=0.032455)
 pred_all, meas_all, ws_all_v, wd_all_v = [], [], [], []
 for _, row in df_sample.iterrows():
     wd, ws = float(row['wd']), float(row['ws'])
-    sim = wfm(x_all, y_all, wd=wd, ws=ws)
+    sim = wfm(x_all, y_all, wd=wd, ws=ws, type=type_arr)
     power_pred = sim.Power.values.squeeze()
     # 只取#11和#37
     for tn in [11, 37]:
@@ -238,7 +239,7 @@ for _, row in df_sample.iterrows():
 pred_11, meas_11, ws_11 = [], [], []
 for _, row in df_sample.iterrows():
     wd, ws = float(row['wd']), float(row['ws'])
-    sim = wfm(x_all, y_all, wd=wd, ws=ws)
+    sim = wfm(x_all, y_all, wd=wd, ws=ws, type=type_arr)
     power_pred = sim.Power.values.squeeze()
     pred_11.append(power_pred[10] / 1000)  # turbine #11 (index 10)
     meas_11.append(float(row['Patv']))
@@ -308,7 +309,7 @@ for ax_i, (wd, ws, title) in enumerate([
     (270, 8, 'WD=270 deg (W wind), WS=8 m/s'),
 ]):
     ax = axes[ax_i]
-    sim = wfm(x_all, y_all, wd=wd, ws=ws)
+    sim = wfm(x_all, y_all, wd=wd, ws=ws, type=type_arr)
     ws_eff = sim.WS_eff.values.squeeze()
     ws_free = ws
 

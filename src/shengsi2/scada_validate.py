@@ -40,6 +40,7 @@ for i in range(1, n_turbs + 1):
     else:
         wt_list.append(TURBINE_REGISTRY['MySE6.45-180'])
 wts = WindTurbines.from_WindTurbine_lst(wt_list)
+type_arr = np.arange(n_turbs, dtype=int)
 
 # ====== 2. 选取代表性风机 (SCADA文件ID对应关系) ======
 # 参照数据使用说明: 风机编号 → SCADA ID 映射
@@ -154,7 +155,7 @@ for idx, (_, row) in enumerate(df_sample.iterrows()):
     wd = float(row['wd_lidar'])
     ws = float(row['ws_lidar'])
 
-    sim = wfm(x_all, y_all, wd=wd, ws=ws)
+    sim = wfm(x_all, y_all, wd=wd, ws=ws, type=type_arr)
     power_pred = sim.Power.values.squeeze()  # (63,) array, 单位W
 
     for tn in selected:

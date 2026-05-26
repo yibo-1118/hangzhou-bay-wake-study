@@ -36,6 +36,7 @@ for i in range(1, n_turbs + 1):
     else:
         wt_list.append(TURBINE_REGISTRY['MySE6.45-180'])
 wts = WindTurbines.from_WindTurbine_lst(wt_list)
+type_arr = np.arange(n_turbs, dtype=int)
 
 print(f"嵊泗2号: {n_turbs}台, 前36台运达6.25MW, 后27台明阳6.45MW")
 
@@ -91,7 +92,7 @@ for idx, (i_wd, i_ws) in enumerate(nonzero_indices):
     prob = float(freq_matrix[i_wd, i_ws])
 
     # 仿真
-    sim = wfm(x, y, wd=wd, ws=ws)
+    sim = wfm(x, y, wd=wd, ws=ws, type=type_arr)
     power_waked = sim.Power.values.squeeze()  # (n_turbs,)
 
     # 理想功率 (无尾流)
