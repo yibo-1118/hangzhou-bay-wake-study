@@ -3,8 +3,8 @@
     "嵊泗2号": {
       "n_turbines": 63,
       "turbine_types": [
-        "WD-SWT-6.25-172",
-        "MySE6.45-180"
+        "MySE6.45-180",
+        "WD-SWT-6.25-172"
       ],
       "turbines": [
         {
@@ -264,8 +264,8 @@
     "嘉兴1号": {
       "n_turbines": 74,
       "turbine_types": [
-        "H171-6.2MW",
         "XE148-4000",
+        "H171-6.2MW",
         "SWT-4.0-146"
       ],
       "turbines": [
@@ -567,7 +567,7 @@
         }
       ]
     },
-    "金山1号": {
+    "岱山1号": {
       "n_turbines": 36,
       "turbine_types": [
         "H220-8.35MW"
@@ -1588,7 +1588,7 @@
         }
       ]
     },
-    "岱山1号": {
+    "金山1号": {
       "n_turbines": 35,
       "turbine_types": [
         "H220-8.35MW"
