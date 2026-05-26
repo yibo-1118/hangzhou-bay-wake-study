@@ -9,7 +9,7 @@ import numpy as np
 WS = np.arange(3.0, 25.5, 0.5)  # 45点标准风速网格
 
 def _make_H_5_0_97_151():
-    """H-5.0-97-151, D=151.0m, H=97.0m"""
+    """H-5.0-97-151, D=97.0m, H=151.0m"""
     from py_wake.wind_turbines import WindTurbine
     from py_wake.wind_turbines.power_ct_functions import PowerCtTabular
     from scipy.interpolate import PchipInterpolator
@@ -20,7 +20,7 @@ def _make_H_5_0_97_151():
     ct = PchipInterpolator(ws_raw, ct_raw)(WS)
     return WindTurbine(
         name="H-5.0-97-151",
-        diameter=151.0, hub_height=97.0,
+        diameter=97.0, hub_height=151.0,
         powerCtFunction=PowerCtTabular(WS, power, "kW", ct)
     )
 
@@ -41,7 +41,7 @@ def _make_H171_6_2MW():
     )
 
 def _make_H176_6_25MW():
-    """H176-6.25MW, D=176.0m, H=105.0m"""
+    """H176-6.25MW, D=176.0m, H=110.0m"""
     from py_wake.wind_turbines import WindTurbine
     from py_wake.wind_turbines.power_ct_functions import PowerCtTabular
     from scipy.interpolate import PchipInterpolator
@@ -52,12 +52,12 @@ def _make_H176_6_25MW():
     ct = PchipInterpolator(ws_raw, ct_raw)(WS)
     return WindTurbine(
         name="H176-6.25MW",
-        diameter=176.0, hub_height=105.0,
+        diameter=176.0, hub_height=110.0,
         powerCtFunction=PowerCtTabular(WS, power, "kW", ct)
     )
 
 def _make_H220_8_35MW():
-    """H220-8.35MW, D=220.0m, H=130.0m"""
+    """H220-8.35MW, D=220.0m, H=126.0m"""
     from py_wake.wind_turbines import WindTurbine
     from py_wake.wind_turbines.power_ct_functions import PowerCtTabular
     from scipy.interpolate import PchipInterpolator
@@ -68,7 +68,7 @@ def _make_H220_8_35MW():
     ct = PchipInterpolator(ws_raw, ct_raw)(WS)
     return WindTurbine(
         name="H220-8.35MW",
-        diameter=220.0, hub_height=130.0,
+        diameter=220.0, hub_height=126.0,
         powerCtFunction=PowerCtTabular(WS, power, "kW", ct)
     )
 
@@ -89,7 +89,7 @@ def _make_MYSE_3_0_85_125():
     )
 
 def _make_MYSE_6_5_112_178():
-    """MYSE-6.5-112-178, D=178.0m, H=112.0m"""
+    """MYSE-6.5-112-178, D=112.0m, H=178.0m"""
     from py_wake.wind_turbines import WindTurbine
     from py_wake.wind_turbines.power_ct_functions import PowerCtTabular
     from scipy.interpolate import PchipInterpolator
@@ -100,7 +100,7 @@ def _make_MYSE_6_5_112_178():
     ct = PchipInterpolator(ws_raw, ct_raw)(WS)
     return WindTurbine(
         name="MYSE-6.5-112-178",
-        diameter=178.0, hub_height=112.0,
+        diameter=112.0, hub_height=178.0,
         powerCtFunction=PowerCtTabular(WS, power, "kW", ct)
     )
 
@@ -136,6 +136,22 @@ def _make_SWT_4_0_146():
         powerCtFunction=PowerCtTabular(WS, power, "kW", ct)
     )
 
+def _make_SWT_6_0_110_172():
+    """SWT-6.0-110-172, D=110.0m, H=172.0m"""
+    from py_wake.wind_turbines import WindTurbine
+    from py_wake.wind_turbines.power_ct_functions import PowerCtTabular
+    from scipy.interpolate import PchipInterpolator
+    ws_raw = np.array([3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5, 16.0, 16.5, 17.0, 17.5, 18.0, 18.5, 19.0, 19.5, 20.0, 20.5, 21.0, 21.5, 22.0, 22.5, 23.0, 23.5, 24.0, 24.5, 25.0])
+    power_raw = np.array([85.0, 191.1, 327.2, 501.7, 726.6, 1003.2, 1335.2, 1726.0, 2181.5, 2704.6, 3298.4, 3950.6, 4623.3, 5278.3, 5817.4, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0, 6000.0])
+    ct_raw = np.array([0.877, 0.793, 0.791, 0.793, 0.793, 0.793, 0.793, 0.793, 0.793, 0.793, 0.792, 0.753, 0.719, 0.684, 0.649, 0.617, 0.552, 0.461, 0.393, 0.341, 0.3, 0.265, 0.237, 0.211, 0.192, 0.172, 0.157, 0.144, 0.133, 0.122, 0.111, 0.1, 0.094, 0.087, 0.085, 0.076, 0.072, 0.065, 0.061, 0.059, 0.054, 0.05, 0.048, 0.048, 0.046])
+    power = PchipInterpolator(ws_raw, power_raw)(WS)
+    ct = PchipInterpolator(ws_raw, ct_raw)(WS)
+    return WindTurbine(
+        name="SWT-6.0-110-172",
+        diameter=110.0, hub_height=172.0,
+        powerCtFunction=PowerCtTabular(WS, power, "kW", ct)
+    )
+
 def _make_WD_SWT_6_25_172():
     """WD-SWT-6.25-172, D=172.0m, H=110.0m"""
     from py_wake.wind_turbines import WindTurbine
@@ -168,12 +184,6 @@ def _make_XE148_4000():
         powerCtFunction=PowerCtTabular(WS, power, "kW", ct)
     )
 
-def _make_SWT_6_0_110_172():
-    """SWT-6.0-110-172, D=172m, H=110m - 数据同H176-6.25MW"""
-    wt = _make_H176_6_25MW()
-    wt.name = "SWT-6.0-110-172"
-    return wt
-
 def _make_W3600_122_90():
     """W3600-122-90, 3.6MW, D=122m, H=90m - CubePowerSimpleCt自动生成"""
     from py_wake.wind_turbines import WindTurbine
@@ -198,9 +208,9 @@ def build_registry():
     r["MYSE-6.5-112-178"] = _make_MYSE_6_5_112_178()
     r["MySE6.45-180"] = _make_MySE6_45_180()
     r["SWT-4.0-146"] = _make_SWT_4_0_146()
+    r["SWT-6.0-110-172"] = _make_SWT_6_0_110_172()
     r["WD-SWT-6.25-172"] = _make_WD_SWT_6_25_172()
     r["XE148-4000"] = _make_XE148_4000()
-    r["SWT-6.0-110-172"] = _make_SWT_6_0_110_172()
     r["W3600-122-90"] = _make_W3600_122_90()
 
     return r
@@ -216,9 +226,9 @@ SOURCES = {
     "MYSE-6.5-112-178": "最终风机类型.xlsx (功率+Ct实测)",
     "MySE6.45-180": "最终风机类型.xlsx (功率+Ct实测)",
     "SWT-4.0-146": "最终风机类型.xlsx (功率+Ct实测)",
+    "SWT-6.0-110-172": "最终风机类型.xlsx (功率+Ct实测)",
     "WD-SWT-6.25-172": "最终风机类型.xlsx (功率+Ct实测)",
     "XE148-4000": "最终风机类型.xlsx (功率+Ct实测)",
-    "SWT-6.0-110-172": "最终风机类型.xlsx (数据同H176-6.25MW)",
     "W3600-122-90": "CubePowerSimpleCt (无实测数据, 自动生成)",
 }
 
