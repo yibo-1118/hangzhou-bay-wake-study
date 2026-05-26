@@ -1,7 +1,7 @@
 # HANDOFF — 新对话快速接手指南
 
-> 最后更新：2026-05-25
-> 当前进度：步骤6完成，准备步骤7
+> 最后更新：2026-05-26
+> 当前进度：步骤6完成，准备步骤7（嘉兴1号AEP验证）
 
 ---
 
@@ -112,9 +112,10 @@ src/
 │   ├── decode_wt_tbl.py          ← GBK编码修复
 │   └── plot_cluster_overview.py  ← 集群布局图
 └── validation/
-    ├── validate_shengsi2.py      ← 单场AEP
-    ├── validate_with_scada.py    ← SCADA验证
-    └── plot_validation_figures.py ← 验证图表
+    ├── validate_shengsi2.py      ← 步骤5：单场AEP
+    ├── validate_with_scada.py    ← 步骤6：SCADA验证
+    ├── plot_validation_figures.py ← 步骤6：验证图表
+    └── compare_rsv_rotor_avg.py  ← RSW敏感性对比
 ```
 
 **核心调用链：**
@@ -130,10 +131,22 @@ power = sim.Power.values.squeeze()  # 每台风机功率(W)
 
 ## 下一步：步骤7
 
+**嘉兴1号单场AEP验证：**
+
+1. 加载嘉兴1号UTM坐标（74台，缺75号风机坐标）和SCADA数据
+2. 按 `farm_turbine_map.json` 为每台风机分配机型（4种机型混合：SWT-4.0-146、H171-6.2MW、XE148-4000、DF-7MW）
+3. 用可研报告的风资源参数（Weibull/风频）作为风资源输入
+4. PyWake 跑嘉兴1号单场 AEP，对比 SCADA 实际年发电量（汇总值）
+5. 验证4种等级A/B机型组成的混合风场能给出合理结果
+
+> 注意：嘉兴1号缺自由来流时间序列（无LiDAR），只做AEP层面的汇总对比，不做逐风况NMAE。
+
+## 步骤8（准备）
+
 **组装12风场完整集群布局S0：**
 
 1. 加载12个 `*_UTM51N.csv`，拼接为统一的 `(x_all, y_all)` 数组
-2. 根据 `farm_turbine_map.json` 为每台风机分配机型（`WindTurbines.from_WindTurbine_lst(...)`）
+2. 根据 `farm_turbine_map.json` 为每台风机分配机型
 3. 处理3个uncertain风场（上海临港二期55台、嘉兴2号50台、岱山1号36台）的机型——暂时用合理假设或向导师确认
 4. 验证集群布局无坐标重叠
 
@@ -145,8 +158,8 @@ power = sim.Power.values.squeeze()  # 每台风机功率(W)
 
 新对话开始时，直接说：
 
-> "读一下 HANDOFF.md，了解项目状态，然后我们从步骤7开始"
+> "读一下 HANDOFF.md，了解项目状态，然后我们从步骤7（嘉兴1号AEP验证）开始"
 
 或更详细：
 
-> "先读 HANDOFF.md 和 workflow/阶段总结_数据地基与单场验证.md，我需要继续做步骤7：组装12风场集群S0。当前阻塞项是3个风场机型待确认。"
+> "先读 HANDOFF.md 和 workflow/阶段总结_数据地基与单场验证.md，我需要继续做步骤7：嘉兴1号单场AEP验证。步骤8是组装12风场集群S0（阻塞项：3个风场机型待确认）。"
