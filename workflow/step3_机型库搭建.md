@@ -2,7 +2,7 @@
 
 > 完成时间：2026-05-18（更新于同日）
 > 环境：wakeflow_01 (PyWake 2.6.20)
-> 核心文件：`src/utils/turbine_library.py`
+> 核心文件：`src/core/turbine_library.py`
 
 ---
 
@@ -188,6 +188,6 @@ turbine_library.py
 
 | 操作 | 文件 | 说明 |
 |:---:|------|------|
-| 新建 | `src/utils/turbine_library.py` | 机型库核心模块 |
-| 修改 | `src/utils/turbine_library.py` | WD+MySE从CubePowerSimpleCt升级为PowerCtTabular |
+| 新建 | `src/core/turbine_library.py` | 机型库核心模块 |
+| 修改 | `src/core/turbine_library.py` | WD+MySE从CubePowerSimpleCt升级为PowerCtTabular |
 | 写入 | `workflow/step3_机型库搭建.md` | 本文件（更新） |

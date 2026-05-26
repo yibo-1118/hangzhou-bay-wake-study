@@ -13,7 +13,7 @@
 
 | 操作 | 文件 | 说明 |
 |:---:|------|------|
-| 新建 | `src/utils/decode_wt_tbl.py` | 编码修复 + 整理脚本 |
+| 新建 | `src/core/decode_wt_tbl.py` | 编码修复 + 整理脚本 |
 | 新建 | `data/processed/WT_tbl/风机类型_utf8.csv` | UTF-8 解码后的完整表格 |
 | 新建 | `data/processed/WT_tbl/farm_turbine_map.json` | 结构化 JSON（后续代码将读取此文件） |
 | 修改 | `分步操作指南.md` | 步骤1检查点标记为已完成，补充实际结果 |

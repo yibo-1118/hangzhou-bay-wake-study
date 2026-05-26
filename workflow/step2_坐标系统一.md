@@ -37,8 +37,8 @@
 
 | 操作 | 文件 | 说明 |
 |:---:|------|------|
-| 新建 | `src/utils/coordinate_transform.py` | WGS84 → UTM 51N 转换脚本 |
-| 新建 | `src/utils/plot_cluster_overview.py` | 集群布局可视化脚本 |
+| 新建 | `src/core/coordinate_transform.py` | WGS84 → UTM 51N 转换脚本 |
+| 新建 | `src/core/plot_cluster_overview.py` | 集群布局可视化脚本 |
 | 新建 | `data/processed/unified_utm/*_UTM51N.csv` | 12 个风场的 UTM 坐标文件 |
 | 新建 | `results/figures/cluster_overview.png` | 集群布局总览图 |
 | 修改 | `分步操作指南.md` | 步骤2 检查点标记完成 |

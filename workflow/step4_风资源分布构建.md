@@ -2,7 +2,7 @@
 
 > 完成时间：2026-05-18
 > 环境：wakeflow_01 (PyWake 2.6.20)
-> 核心文件：`src/utils/build_wind_resource.py`
+> 核心文件：`src/core/build_wind_resource.py`
 
 ---
 
@@ -117,7 +117,7 @@ from py_wake.site import XRSite
 
 | 操作 | 文件 | 说明 |
 |:---:|------|------|
-| 新建 | `src/utils/build_wind_resource.py` | 风资源处理脚本 |
+| 新建 | `src/core/build_wind_resource.py` | 风资源处理脚本 |
 | 新建 | `data/processed/wind_resource/wind_freq_72x23.csv` | 联合频率矩阵 (72×23) |
 | 新建 | `data/processed/wind_resource/wd_freq_72.csv` | 风向边缘频率 |
 | 新建 | `data/processed/wind_resource/weibull_params.json` | Weibull拟合参数 |

@@ -23,11 +23,11 @@
 - 上海临港二期(55台)拆分为临港1期(25)+临港2期(28)+临港边缘(2)，作为独立风场处理
 - 机型-风场对应 → `data/processed/WT_tbl/farm_turbine_map.json`（14风场，全部确认）
 - 数据来源：`data/processed/WT_tbl/最终风机类型.xlsx`（含逐台机型分配和功率/Ct曲线）
-- 脚本：`src/utils/decode_wt_tbl.py`、`src/utils/coordinate_transform.py`
+- 脚本：`src/core/decode_wt_tbl.py`、`src/core/coordinate_transform.py`
 
 ### 步骤3：机型库（核心模块）
 
-`src/utils/turbine_library.py` — 全局 `TURBINE_REGISTRY` dict，**12种机型**（11种PowerCtTabular + 1种CubePowerSimpleCt）：
+`src/core/turbine_library.py` — 全局 `TURBINE_REGISTRY` dict，**12种机型**（11种PowerCtTabular + 1种CubePowerSimpleCt）：
 
 | 机型 | 额定 | 直径 | 轮毂 | 数据类型 | 涉及风场 |
 |------|:---:|:---:|:---:|------|------|
@@ -50,11 +50,11 @@
 
 从嵊泗2号LiDAR（70m, 15min）构建 `wind_freq_72x23.csv`（72风向×23风速联合频率矩阵，总和=1）。Weibull: A=7.74, k=2.49。
 
-脚本：`src/utils/build_wind_resource.py`
+脚本：`src/core/build_wind_resource.py`
 
 ### 步骤5：嵊泗2号单场AEP
 
-脚本：`src/validation/validate_shengsi2.py`
+脚本：`src/shengsi2/aep.py`
 
 **关键决策：** PyWake 2.6.20内置 `aep()` 在当前参数配置下概率归一化有bug（返回14 Wh vs 期望~15 GWh），采用**显式扫参+手动加权**——876个非零风况逐一调用 `wfm(x, y, wd, ws)`，用实测风频矩阵手动加权。
 
@@ -62,7 +62,7 @@
 
 ### 步骤6：SCADA验证
 
-脚本：`src/validation/validate_with_scada.py`
+脚本：`src/shengsi2/scada_validate.py`
 
 4台代表性风机（#1前缘/#11中场/#37后方/#63末端），398个分层采样点。LiDAR提供自由来流，SCADA Patv提供实测功率。
 
