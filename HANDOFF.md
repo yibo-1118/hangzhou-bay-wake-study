@@ -19,21 +19,32 @@
 
 ### 步骤1-2：数据整理
 
-- 12风场WGS84 → UTM 51N 统一坐标 → `data/processed/unified_utm/*_UTM51N.csv`（513台风机）
-- 机型-风场对应 → `data/processed/WT_tbl/farm_turbine_map.json`（2个confirmed + 7个inferred + 3个uncertain）
+- **14风场** WGS84 → UTM 51N 统一坐标 → `data/processed/unified_utm/*_UTM51N.csv`（513台风机）
+- 上海临港二期(55台)拆分为临港1期(25)+临港2期(28)+临港边缘(2)，作为独立风场处理
+- 机型-风场对应 → `data/processed/WT_tbl/farm_turbine_map.json`（14风场，全部确认）
+- 数据来源：`data/processed/WT_tbl/最终风机类型.xlsx`（含逐台机型分配和功率/Ct曲线）
 - 脚本：`src/utils/decode_wt_tbl.py`、`src/utils/coordinate_transform.py`
 
 ### 步骤3：机型库（核心模块）
 
-`src/utils/turbine_library.py` — 全局 `TURBINE_REGISTRY` dict，14种机型：
+`src/utils/turbine_library.py` — 全局 `TURBINE_REGISTRY` dict，**12种机型**（11种PowerCtTabular + 1种CubePowerSimpleCt）：
 
-| 等级 | 数量 | 机型 | PowerCt类型 |
-|:---:|:---:|------|:---:|
-| A | 4 | XE148-4000, SWT-4.0-146, WD-SWT-6.25-172, MySE6.45-180 | PowerCtTabular（实测功率+Ct） |
-| B | 2 | DF-7MW, H171-6.2MW | CubePowerSimpleCt（有功率缺Ct） |
-| C | 8 | GWH230-8.5MW等 | CubePowerSimpleCt（全自动） |
+| 机型 | 额定 | 直径 | 轮毂 | 数据类型 | 涉及风场 |
+|------|:---:|:---:|:---:|------|------|
+| WD-SWT-6.25-172 | 6.25MW | 172m | 110m | PowerCtTabular | 嵊泗2号#1-36 |
+| MySE6.45-180 | 6.45MW | 178m | 111m | PowerCtTabular | 嵊泗2号#37-63 |
+| SWT-4.0-146 | 4.0MW | 146m | 90m | PowerCtTabular | 嘉兴1号、岱山4号、临港1期 |
+| XE148-4000 | 4.0MW | 150m | 96m | PowerCtTabular | 嘉兴1号#37-74 |
+| H171-6.2MW | 6.2MW | 171m | 105m | PowerCtTabular | 嘉兴1号#31-32、临港边缘 |
+| H220-8.35MW | 8.35MW | 220m | 130m | PowerCtTabular | 金山1号、岱山1号 |
+| H176-6.25MW | 6.25MW | 176m | 105m | PowerCtTabular | 奉贤1期、嵊泗5&6 |
+| SWT-6.0-110-172 | 6.0MW | 172m | 110m | PowerCtTabular | 嘉兴2号（数据同H176-6.25MW） |
+| H-5.0-97-151 | 5.0MW | 151m | 97m | PowerCtTabular | 东海大桥2期#1-16,18-29 |
+| MYSE-3.0-85-125 | 3.0MW | 85m | 125m | PowerCtTabular | 东海大桥1期 |
+| MYSE-6.5-112-178 | 6.5MW | 178m | 112m | PowerCtTabular | 东海大桥扩容、东海大桥2期#17 |
+| **W3600-122-90** | 3.6MW | 122m | 90m | **CubePowerSimpleCt** | 临港2期（无实测数据） |
 
-**关键API约束：** PyWake 2.6的 `PowerCtTabular(ws, power, 'kW', ct)` 中 `ct` 是必传参数，无法"只传功率不传Ct"。WD和MySE的Ct从技术手册PDF曲线图人工选点 + Pchip插值获得。
+**所有功率/Ct数据来自** `data/processed/WT_tbl/最终风机类型.xlsx`，Pchip插值到标准WS=3.0~25.0m/s(步长0.5)。
 
 ### 步骤4：风资源
 
@@ -86,15 +97,15 @@ NRMSE偏高但可解释（单点70m LiDAR代表18km×10km全场、未作风切�
 
 | 需要什么 | 路径 |
 |------|------|
-| 12风场UTM坐标 | `data/processed/unified_utm/*_UTM51N.csv` |
+| 14风场UTM坐标 | `data/processed/unified_utm/*_UTM51N.csv` |
 | 机型-风场映射 | `data/processed/WT_tbl/farm_turbine_map.json` |
 | 机型库代码 | `src/utils/turbine_library.py` |
+| 风机类型+功率曲线 | `data/processed/WT_tbl/最终风机类型.xlsx` |
 | 风频矩阵 | `data/processed/wind_resource/wind_freq_72x23.csv` |
 | Weibull参数 | `data/processed/wind_resource/weibull_params.json` |
 | 嵊泗2号LiDAR原始 | `data/raw/chengsierhao_data/测风塔数据/` |
 | 嵊泗2号SCADA原始 | `data/raw/chengsierhao_data/aepdata/WTBDATA_EXCEL_2022/` |
 | 嘉兴1号全部数据 | `data/raw/嘉兴一号/` |
-| 风机类型Excel | `data/processed/WT_tbl/风机类型.xlsx` |
 | AEP结果 | `results/tables/shengsi2_aep.json` |
 | 验证结果 | `results/tables/scada_validation.json` |
 | 验证图表 | `results/figures/` |
@@ -131,26 +142,24 @@ power = sim.Power.values.squeeze()  # 每台风机功率(W)
 
 ## 下一步：步骤7
 
-**组装12风场完整集群布局S0：**
+**组装14风场完整集群布局S0：**
 
-1. 加载12个 `*_UTM51N.csv`，拼接为统一的 `(x_all, y_all)` 数组
+1. 加载14个 `*_UTM51N.csv`，拼接为统一的 `(x_all, y_all)` 数组（513台）
 2. 根据 `farm_turbine_map.json` 为每台风机分配机型（`WindTurbines.from_WindTurbine_lst(...)`）
-3. 处理3个uncertain风场（上海临港二期55台、嘉兴2号50台、岱山1号36台）的机型——暂时用合理假设或向导师确认
-4. 验证集群布局无坐标重叠
+3. 验证集群布局无坐标重叠
+4. 跑通集群最小算例（单风况）
 
-**阻塞项：** 3个uncertain风场的机型待确认。
+**阻塞项：** 无。14风场机型全部确认，准备就绪。
 
 ## 步骤8（准备）
 
 **嘉兴1号单场AEP验证：**
 
-1. 加载嘉兴1号UTM坐标（74台，缺75号风机坐标）和SCADA数据
-2. 按 `farm_turbine_map.json` 为每台风机分配机型（4种机型混合）
-3. 用可研报告风资源参数或复用嵊泗2号风频矩阵
-4. PyWake 跑嘉兴1号单场 AEP，对比 SCADA 实际年发电量（汇总值）
-5. 验证4种等级A/B机型组成的混合风场能给出合理结果
+1. 加载嘉兴1号UTM坐标（74台）和SCADA数据，按 `farm_turbine_map.json` 分配机型
+2. 复用嵊泗2号风频矩阵或可研报告Weibull参数作为风资源
+3. PyWake 跑嘉兴1号单场 AEP，对比 SCADA 实际年发电量汇总值
 
-> 注意：嘉兴1号缺自由来流时间序列（无LiDAR），只做AEP层面的汇总对比，不做逐风况NMAE。
+> 注意：嘉兴1号缺自由来流时间序列（无LiDAR），只做AEP层面的汇总对比。
 
 ---
 
