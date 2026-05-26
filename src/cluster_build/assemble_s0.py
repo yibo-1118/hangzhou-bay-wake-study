@@ -96,7 +96,11 @@ for i in range(n_total):
 
 wts = WindTurbines.from_WindTurbine_lst(wt_list)
 
-print(f"\n机型分配完成:")
+# from_WindTurbine_lst 为每台风机创建一个独立类型槽位
+# type=i 即使用第 i 台风机的功率曲线
+type_arr = np.arange(n_total, dtype=int)
+
+print(f"\n机型分配完成 ({len(type_stats)}种):")
 for tname, count in sorted(type_stats.items(), key=lambda x: -x[1]):
     print(f"  {tname}: {count}台")
 
@@ -126,7 +130,7 @@ wfm = Bastankhah_PorteAgel_2014(site, wts, k=0.032455)
 # ====== 6. 单风况测试 ======
 print(f"\n===== 单风况测试 =====")
 test_wd, test_ws = 270, 8.5
-sim = wfm(x_all, y_all, wd=test_wd, ws=test_ws)
+sim = wfm(x_all, y_all, wd=test_wd, ws=test_ws, type=type_arr)
 power = sim.Power.values.squeeze() / 1e6  # W -> MW
 ws_eff = sim.WS_eff.values.squeeze()
 
