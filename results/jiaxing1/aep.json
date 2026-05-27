@@ -1,0 +1,16 @@
+{
+  "farm": "嘉兴1号",
+  "n_turbines": 74,
+  "rated_mw": 300.4,
+  "aep_gwh": 922.37,
+  "wake_efficiency_pct": 84.3,
+  "wake_loss_pct": 15.7,
+  "eflh": 3070.0,
+  "per_type_aep_gwh": {
+    "SWT-4.0-146": 413.56,
+    "H171-6.2MW": 42.92,
+    "XE148-4000": 465.89
+  },
+  "wind_source": "嵊泗2号LiDAR风频矩阵",
+  "note": "缺自由来流时间序列, 仅AEP汇总对比"
+}
